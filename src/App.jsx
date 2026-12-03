@@ -3,7 +3,7 @@ import { FormPanel } from './FormPanel'
 import { ContractDoc, QuoteDoc } from './docs'
 import { ADDON_MAP, PRESET_MAP, SPECIAL_TERM_MAP } from './data/presets'
 import { STORAGE_KEY, loadState, makeDefaultState, newId } from './state'
-import { calcTotals, comma, splitPayment } from './lib/format'
+import { calcTotals, comma, localISO, splitPayment } from './lib/format'
 import { VAT_LABEL } from './lib/format'
 import { Button } from './ui'
 
@@ -62,6 +62,13 @@ export default function App() {
     }, 400)
     return () => clearTimeout(timer)
   }, [state])
+
+  useEffect(() => {
+    const name = (state.client.name || '고객사').replace(/[/\\:*?"<>|]/g, '').trim()
+    const no = state.quote.no || localISO()
+    const prefix = tab === 'quote' ? '견적서' : tab === 'contract' ? '계약서' : '견적서·계약서'
+    document.title = `${prefix}_${name}_${no}`
+  }, [tab, state.client.name, state.quote.no])
 
   useEffect(() => {
     if (!toast) return
