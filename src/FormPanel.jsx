@@ -353,6 +353,13 @@ export function FormPanel({ s, set, actions }) {
           <Field label="시정 유예기간" hint="일">
             <TextInput type="number" value={s.cureDays} onChange={(v) => set({ cureDays: Number(v) || 0 })} />
           </Field>
+          <Field label="무상 수정 범위" className="col-span-2">
+            <TextInput
+              value={s.revisionCount}
+              onChange={(v) => set({ revisionCount: v })}
+              placeholder="예) 수정 2회"
+            />
+          </Field>
         </div>
 
         <div className="space-y-1.5 rounded-xl border border-[#eef1f4] bg-[#fbfcfd] p-3">
