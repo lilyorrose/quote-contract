@@ -1,0 +1,390 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans:
+    'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
+    'Malgun Gothic', 'Segoe UI', Roboto, sans-serif;
+  --color-ink: #191f28;
+  --color-sub: #6b7684;
+  --color-faint: #8b95a1;
+  --color-line: #e5e8eb;
+  --color-paper: #f2f4f6;
+  --color-toss: #3182f6;
+  --color-toss-dark: #1b64da;
+  --color-toss-weak: #e8f3ff;
+  --color-mint: #00c471;
+}
+
+html {
+  font-family: var(--font-sans);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: #f2f4f6;
+  color: #191f28;
+}
+
+/* ---------- 화면 입력칸 ---------- */
+.field-input {
+  width: 100%;
+  border: 1px solid #e5e8eb;
+  background: #fff;
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 14px;
+  color: #191f28;
+  outline: none;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.field-input::placeholder {
+  color: #b0b8c1;
+}
+.field-input:focus {
+  border-color: #3182f6;
+  box-shadow: 0 0 0 3px rgba(49, 130, 246, 0.12);
+}
+.field-input:disabled {
+  background: #f9fafb;
+  color: #8b95a1;
+}
+
+.num-input {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 문서(A4) ---------- */
+.doc-sheet {
+  width: 210mm;
+  min-height: 297mm;
+  padding: 15mm 15mm 12mm;
+  background: #fff;
+  color: #191f28;
+  font-size: 12.5px;
+  line-height: 1.62;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  border-radius: 6px;
+  box-shadow:
+    0 1px 2px rgba(17, 24, 39, 0.06),
+    0 14px 40px rgba(17, 24, 39, 0.1);
+}
+
+.doc-title {
+  font-size: 29px;
+  font-weight: 700;
+  letter-spacing: 0.42em;
+  text-indent: 0.42em;
+  text-align: center;
+  color: #0f1520;
+}
+.doc-subtitle {
+  text-align: center;
+  color: #8b95a1;
+  font-size: 11.5px;
+  margin-top: 4px;
+}
+
+.party-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid #e3e7ec;
+  border-radius: 4px;
+  margin-top: 18px;
+}
+.party-box {
+  padding: 10px 13px;
+  min-height: 74px;
+}
+.party-box + .party-box {
+  border-left: 1px solid #e3e7ec;
+}
+.party-label {
+  font-size: 10.5px;
+  color: #8b95a1;
+  margin-bottom: 5px;
+  letter-spacing: 0.02em;
+}
+.party-name {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.party-line {
+  font-size: 11.5px;
+  color: #4e5968;
+  margin-top: 3px;
+}
+
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  margin-top: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #eef1f4;
+  font-size: 11.5px;
+  color: #4e5968;
+}
+.meta-row b {
+  color: #191f28;
+  font-weight: 600;
+}
+
+.total-box {
+  margin-top: 14px;
+  border: 1px solid #d5e5ff;
+  background: #f0f6ff;
+  border-radius: 4px;
+  padding: 11px 14px;
+  text-align: center;
+}
+.total-box .label {
+  font-size: 11px;
+  color: #4e5968;
+}
+.total-box .amount {
+  font-size: 21px;
+  font-weight: 700;
+  color: #1b64da;
+  letter-spacing: -0.01em;
+}
+.total-box .words {
+  font-size: 11px;
+  color: #6b7684;
+}
+
+.doc-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 14px;
+  font-size: 11.5px;
+}
+.doc-table th {
+  background: #f6f8fa;
+  border: 1px solid #e3e7ec;
+  padding: 7px 6px;
+  font-weight: 600;
+  color: #333d4b;
+}
+.doc-table td {
+  border: 1px solid #e3e7ec;
+  padding: 7px 8px;
+  vertical-align: top;
+}
+.doc-table td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.doc-table td.center {
+  text-align: center;
+}
+.doc-table tr.sum td {
+  background: #fafbfc;
+  color: #333d4b;
+}
+.doc-table tr.sum-strong td {
+  background: #f0f6ff;
+  font-weight: 700;
+  color: #1b64da;
+}
+
+.doc-section {
+  margin-top: 14px;
+}
+.doc-section-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #4e5968;
+  letter-spacing: 0.02em;
+  margin-bottom: 5px;
+}
+.doc-list {
+  margin: 0;
+  padding-left: 15px;
+  font-size: 11.5px;
+  color: #333d4b;
+}
+.doc-list li {
+  margin-bottom: 2px;
+}
+
+.terms-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 18px;
+  font-size: 11.5px;
+  color: #333d4b;
+}
+.terms-line span b {
+  font-weight: 600;
+  color: #191f28;
+}
+
+.sign-block {
+  margin-top: auto;
+  padding-top: 26px;
+}
+.sign-inner {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: 14px;
+}
+.sign-name {
+  font-size: 12px;
+  color: #333d4b;
+  text-align: right;
+  line-height: 1.7;
+}
+.seal {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  border: 1.5px solid #e05252;
+  color: #d33b3b;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.2;
+  transform: rotate(-6deg);
+  opacity: 0.85;
+  overflow: hidden;
+}
+.seal img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* 계약서 */
+.contract-intro {
+  margin-top: 16px;
+  text-align: center;
+  color: #4e5968;
+  font-size: 12px;
+}
+.clause {
+  margin-top: 11px;
+}
+.clause h4 {
+  font-size: 12.5px;
+  font-weight: 700;
+  margin: 0 0 2px;
+  color: #0f1520;
+}
+.clause p {
+  margin: 0;
+  text-align: justify;
+  color: #333d4b;
+  white-space: pre-line;
+}
+.contract-sign {
+  margin-top: 22px;
+  border-top: 1px solid #eef1f4;
+  padding-top: 14px;
+}
+.contract-sign-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.sign-card {
+  border: 1px solid #e3e7ec;
+  border-radius: 4px;
+  padding: 10px 12px;
+  position: relative;
+}
+.sign-card .role {
+  font-size: 10.5px;
+  color: #8b95a1;
+}
+.sign-card .who {
+  font-size: 12.5px;
+  font-weight: 600;
+  margin-top: 3px;
+}
+.sign-card .stamp {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+}
+.stamp .seal {
+  width: 48px;
+  height: 48px;
+  font-size: 8.5px;
+}
+
+/* ---------- 미리보기 틀 ---------- */
+.preview-scroll {
+  background: #e9edf2;
+  padding: 18px;
+  overflow-x: hidden;
+}
+.sheet-holder {
+  position: relative;
+  margin: 0 auto;
+}
+.sheet-scaler {
+  transform-origin: top left;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* ---------- 인쇄 ---------- */
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-plain {
+    display: block !important;
+    padding: 0 !important;
+    background: #fff !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+  .sheet-holder {
+    height: auto !important;
+    width: auto !important;
+  }
+  .sheet-scaler {
+    transform: none !important;
+    width: auto !important;
+    gap: 0 !important;
+  }
+  .doc-sheet {
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    break-after: page;
+    page-break-after: always;
+  }
+  .doc-sheet:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+  .doc-table tr,
+  .clause,
+  .total-box,
+  .party-grid,
+  .sign-card {
+    break-inside: avoid;
+  }
+}
