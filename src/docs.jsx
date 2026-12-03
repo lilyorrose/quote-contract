@@ -1,7 +1,7 @@
 import { CLAUSE_LIST, clauseText } from './data/clauses'
 import { VAT_LABEL, amountInWords, comma, dateDot, dateKorean, addDays, splitPayment } from './lib/format'
 
-function Seal({ src, text = '써니랩\n대표이사인' }) {
+function Seal({ src, text = '써니랩\n직인' }) {
   return (
     <div className="seal">
       {src ? <img src={src} alt="직인" /> : <span style={{ whiteSpace: 'pre-line' }}>{text}</span>}
@@ -81,20 +81,20 @@ export function QuoteDoc({ s, totals, pay, terms }) {
 
       <div className="total-box">
         <div className="label">합계 금액 ({VAT_LABEL[s.vat]})</div>
-        <div className="amount">₩{comma(totals.total)}</div>
+        <div className="amount">{comma(totals.total)}원</div>
         <div className="words">{amountInWords(totals.total)}</div>
       </div>
 
       <table className="doc-table">
         <thead>
           <tr>
-            <th style={{ width: '34px' }}>No</th>
-            <th style={{ width: '28%' }}>품목</th>
+            <th style={{ width: '30px' }}>No</th>
+            <th style={{ width: '24%' }}>품목</th>
             <th>규격 · 설명</th>
-            <th style={{ width: '46px' }}>수량</th>
-            <th style={{ width: '44px' }}>단위</th>
-            <th style={{ width: '82px' }}>단가</th>
-            <th style={{ width: '86px' }}>금액</th>
+            <th style={{ width: '40px' }}>수량</th>
+            <th style={{ width: '38px' }}>단위</th>
+            <th style={{ width: '78px' }}>단가</th>
+            <th style={{ width: '84px' }}>금액</th>
           </tr>
         </thead>
         <tbody>
@@ -216,7 +216,7 @@ export function QuoteDoc({ s, totals, pay, terms }) {
           <div className="sign-name">
             <div style={{ fontWeight: 600, color: '#191f28' }}>{supplier.name || '써니랩'}</div>
             <div>
-              대표 {supplier.owner || '대표자명'}
+              {supplier.owner ? `대표 ${supplier.owner}` : '대표자'}
               {supplier.manager ? ` · 담당 ${supplier.manager}` : ''}
             </div>
             <div>{[supplier.phone, supplier.email].filter(Boolean).join(' · ')}</div>
@@ -302,7 +302,7 @@ export function ContractDoc({ s, totals, terms }) {
             <div className="role">"을" (수행자)</div>
             <div className="who">{supplier.name || '써니랩'}</div>
             <div style={{ fontSize: '11.5px', color: '#6b7684', marginTop: '2px' }}>
-              대표 {supplier.owner || '대표자명'}
+              {supplier.owner ? `대표 ${supplier.owner}` : '대표자'}
               {supplier.bizNo ? ` · ${supplier.bizNo}` : ''}
             </div>
             <div className="stamp">

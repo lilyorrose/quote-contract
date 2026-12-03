@@ -61,14 +61,20 @@ export function clauseText(id, ctx) {
       return `본 계약은 "${client}"(이하 "갑")이 "${supplier}"(이하 "을")에게 「${work}」 용역을 의뢰하고, "을"이 이를 수행함에 있어 양 당사자의 권리와 의무를 정함을 목적으로 한다.`
     case 'scope': {
       const list = (includes || []).length
-        ? ` 업무 범위는 견적서에 적힌 포함 사항(${(includes || []).slice(0, 3).join(', ')}${includes.length > 3 ? ' 등' : ''})과 같다.`
+        ? ` 그 범위는 견적서의 포함 사항(${(includes || []).slice(0, 3).join(', ')}${includes.length > 3 ? ' 등' : ''})과 같다.`
         : ''
       return `"을"이 수행하는 업무의 범위는 별첨 견적서의 내용과 같다.${list} 견적서에 없는 추가 페이지·기능·콘텐츠 제작은 별도 협의 후 추가 비용이 발생할 수 있다.`
     }
     case 'amount':
       return `본 계약의 총 계약금액은 ${amountInWords(total)} (금 ${comma(total)}원, ${vatText})으로 한다.`
-    case 'period':
-      return `용역 수행 기간은 ${startDate ? dateKorean(startDate) : '(협의 후 확정)'}부터 ${endDate ? dateKorean(endDate) : '(협의 후 확정)'}까지로 한다. 단, "갑"의 자료 제공 지연 등 "을"의 귀책이 아닌 사유로 지연되는 경우 그 기간은 협의하여 조정한다.`
+    case 'period': {
+      if (!startDate && !endDate) {
+        return `용역 수행 기간은 양 당사자가 협의하여 정한 착수일부터 납품일까지로 한다. 단, "갑"의 자료 제공 지연 등 "을"의 귀책이 아닌 사유로 지연되는 경우 그 기간은 협의하여 조정한다.`
+      }
+      const from = startDate ? dateKorean(startDate) : '협의하여 정한 착수일'
+      const to = endDate ? dateKorean(endDate) : '협의하여 정한 납품일'
+      return `용역 수행 기간은 ${from}부터 ${to}까지로 한다. 단, "갑"의 자료 제공 지연 등 "을"의 귀책이 아닌 사유로 지연되는 경우 그 기간은 협의하여 조정한다.`
+    }
     case 'payment':
       if (pay.ratio >= 100) {
         return `"갑"은 납품 확인 후 7일 이내에 계약금액 전액 ${comma(total)}원을 "을"이 지정한 계좌로 이체한다.`

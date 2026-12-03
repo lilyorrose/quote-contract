@@ -28,5 +28,5 @@ npm run build
 
 ## 레이아웃 기준
 
-`docs/ref-analysis.md`(작업 기록)에 정리한 참고 도구 `gyeonjeok-gyeyak.vercel.app`의 구조를
+`ref-analysis.md`(작업 기록)에 정리한 참고 도구 `gyeonjeok-gyeyak.vercel.app`의 구조를
 바탕으로, 써니랩 상품 구성과 문구에 맞게 다시 만들었습니다.

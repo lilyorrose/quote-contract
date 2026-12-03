@@ -64,8 +64,8 @@ body {
   padding: 15mm 15mm 12mm;
   background: #fff;
   color: #191f28;
-  font-size: 12.5px;
-  line-height: 1.62;
+  font-size: 12px;
+  line-height: 1.56;
   display: flex;
   flex-direction: column;
   position: relative;
@@ -272,10 +272,10 @@ body {
   font-size: 12px;
 }
 .clause {
-  margin-top: 11px;
+  margin-top: 9px;
 }
 .clause h4 {
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 700;
   margin: 0 0 2px;
   color: #0f1520;
@@ -290,6 +290,7 @@ body {
   margin-top: 22px;
   border-top: 1px solid #eef1f4;
   padding-top: 14px;
+  break-inside: avoid;
 }
 .contract-sign-grid {
   display: grid;
@@ -326,7 +327,7 @@ body {
 .preview-scroll {
   background: #e9edf2;
   padding: 18px;
-  overflow-x: hidden;
+  overflow-x: auto;
 }
 .sheet-holder {
   position: relative;
@@ -359,6 +360,16 @@ body {
     background: #fff !important;
     overflow: visible !important;
     height: auto !important;
+    max-height: none !important;
+    width: auto !important;
+  }
+  main {
+    display: block !important;
+    height: auto !important;
+    max-width: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    gap: 0 !important;
   }
   .sheet-holder {
     height: auto !important;
@@ -375,6 +386,8 @@ body {
     margin: 0 !important;
     break-after: page;
     page-break-after: always;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
   .doc-sheet:last-child {
     break-after: auto;
@@ -384,7 +397,8 @@ body {
   .clause,
   .total-box,
   .party-grid,
-  .sign-card {
+  .sign-card,
+  .contract-sign {
     break-inside: avoid;
   }
 }

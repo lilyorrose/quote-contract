@@ -37,11 +37,13 @@ function useFitScale(ref) {
 export default function App() {
   const [state, setState] = useState(() => loadState())
   const [tab, setTab] = useState('quote')
+  const [zoom, setZoom] = useState('fit')
   const [savedAt, setSavedAt] = useState(null)
   const [saveError, setSaveError] = useState(false)
   const [toast, setToast] = useState('')
   const scrollRef = useRef(null)
-  const scale = useFitScale(scrollRef)
+  const fitScale = useFitScale(scrollRef)
+  const scale = zoom === 'actual' ? Math.max(fitScale, 1) : fitScale
 
   const set = useCallback((patch) => {
     setState((prev) => ({ ...prev, ...patch }))
@@ -233,8 +235,8 @@ export default function App() {
         </div>
       </header>
 
-      <main className="mx-auto grid max-w-[1440px] items-start gap-5 px-4 py-5 lg:grid-cols-[minmax(360px,430px)_1fr] lg:px-6">
-        <div className="no-print">
+      <main className="mx-auto grid max-w-[1440px] items-start gap-5 px-4 pb-24 pt-5 lg:h-[calc(100dvh-65px)] lg:grid-cols-[minmax(360px,430px)_1fr] lg:items-stretch lg:overflow-hidden lg:px-6 lg:pb-5">
+        <div className="no-print lg:h-full lg:overflow-y-auto lg:pr-1">
           <div className="mb-3 rounded-2xl bg-white px-4 py-3.5 ring-1 ring-[#eef1f4]">
             <div className="flex items-baseline justify-between">
               <span className="text-[12.5px] text-sub">합계 금액</span>
@@ -272,7 +274,7 @@ export default function App() {
           />
         </div>
 
-        <div className="print-plain flex flex-col overflow-hidden rounded-2xl ring-1 ring-[#e2e6ea] lg:sticky lg:top-[76px] lg:h-[calc(100dvh-96px)]">
+        <div id="preview" className="print-plain flex h-[78dvh] scroll-mt-16 flex-col overflow-hidden rounded-2xl ring-1 ring-[#e2e6ea] lg:h-full lg:scroll-mt-0">
           <div className="no-print flex flex-wrap items-center gap-2 border-b border-[#dfe4ea] bg-[#f4f6f9] px-3 py-2.5">
             <div className="flex rounded-xl bg-[#e6ebf1] p-1">
               {TABS.map((item) => (
@@ -290,6 +292,13 @@ export default function App() {
             </div>
             <span className="hidden text-[11px] text-faint md:block">A4 · 실시간 미리보기</span>
             <div className="ml-auto flex items-center gap-1.5">
+              <Button
+                variant="quiet"
+                onClick={() => setZoom((z) => (z === 'fit' ? 'actual' : 'fit'))}
+                className="!px-2 !text-[11.5px] lg:hidden"
+              >
+                {zoom === 'fit' ? '100% 보기' : '화면에 맞춤'}
+              </Button>
               <Button variant="ghost" onClick={copySummary} className="!px-2.5 !text-[12px]">
                 문자 요약 복사
               </Button>
@@ -300,7 +309,15 @@ export default function App() {
           </div>
 
           <div className="preview-scroll print-plain flex-1 overflow-auto" ref={scrollRef}>
-            <div className="sheet-holder" style={{ height: holderHeight, width: SHEET_W * scale }}>
+            <div
+              className="sheet-holder"
+              style={{
+                height: holderHeight,
+                width: SHEET_W * scale,
+                marginLeft: scale > fitScale ? 0 : 'auto',
+                marginRight: scale > fitScale ? 0 : 'auto',
+              }}
+            >
               <div className="sheet-scaler" style={{ transform: `scale(${scale})` }}>
                 {sheets.map((kind) =>
                   kind === 'quote' ? (
@@ -321,8 +338,27 @@ export default function App() {
         견적서·계약서 파일로 받을 수 있습니다.
       </footer>
 
+      <div className="no-print fixed inset-x-0 bottom-0 z-40 flex items-center gap-2 border-t border-[#e5e8eb] bg-white/95 px-4 py-2.5 backdrop-blur lg:hidden">
+        <div className="text-[12.5px] text-ink">
+          <b>{comma(totals.total)}원</b>{' '}
+          <span className="text-faint">{VAT_LABEL[state.vat]}</span>
+        </div>
+        <div className="ml-auto flex items-center gap-1.5">
+          <Button
+            variant="ghost"
+            className="!px-3 !text-[12px]"
+            onClick={() => document.getElementById('preview')?.scrollIntoView({ behavior: 'smooth' })}
+          >
+            미리보기
+          </Button>
+          <Button variant="primary" className="!px-3 !text-[12px]" onClick={() => window.print()}>
+            PDF 저장
+          </Button>
+        </div>
+      </div>
+
       {toast ? (
-        <div className="no-print fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-full bg-[#191f28] px-4 py-2 text-[12.5px] font-medium text-white shadow-lg">
+        <div className="no-print fixed bottom-20 left-1/2 z-50 -translate-x-1/2 rounded-full bg-[#191f28] px-4 py-2 text-[12.5px] font-medium text-white shadow-lg lg:bottom-5">
           {toast}
         </div>
       ) : null}
